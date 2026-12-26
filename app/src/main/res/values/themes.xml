@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MasnoonDuas" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/warm_off_white</item>
+        <item name="android:statusBarColor">@color/warm_off_white</item>
+        <item name="android:navigationBarColor">@color/warm_off_white</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.MasnoonDuas.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/deep_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_masnoon_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MasnoonDuas</item>
+    </style>
+</resources>

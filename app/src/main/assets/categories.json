@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "morning_adhkar", "nameEn": "Morning Adhkar", "nameUr": "صبح کے اذکار", "icon": "wb_sunny" },
+    { "id": "evening_adhkar", "nameEn": "Evening Adhkar", "nameUr": "شام کے اذکار", "icon": "nights_stay" },
+    { "id": "waking_up", "nameEn": "Waking Up", "nameUr": "سو کر اٹھنے کی دعائیں", "icon": "alarm" },
+    { "id": "before_sleeping", "nameEn": "Before Sleeping", "nameUr": "سونے سے پہلے کی دعائیں", "icon": "bedtime" },
+    { "id": "eating_drinking", "nameEn": "Eating and Drinking", "nameUr": "کھانے پینے کی دعائیں", "icon": "restaurant" },
+    { "id": "home", "nameEn": "Entering and Leaving Home", "nameUr": "گھر میں داخل اور خارج ہونے کی دعائیں", "icon": "home" },
+    { "id": "mosque", "nameEn": "Entering and Leaving the Mosque", "nameUr": "مسجد میں آنے جانے کی دعائیں", "icon": "mosque" },
+    { "id": "wudu", "nameEn": "Wudu", "nameUr": "وضو کی دعائیں", "icon": "water_drop" },
+    { "id": "toilet", "nameEn": "Toilet", "nameUr": "بیت الخلا کی دعائیں", "icon": "door_front" },
+    { "id": "travel", "nameEn": "Travel", "nameUr": "سفر کی دعائیں", "icon": "directions_car" },
+    { "id": "dressing_mirror", "nameEn": "Dressing / Mirror", "nameUr": "لباس اور آئینہ کی دعائیں", "icon": "checkroom" },
+    { "id": "sneezing", "nameEn": "Sneezing", "nameUr": "چھینک کی دعائیں", "icon": "air" },
+    { "id": "rain_weather", "nameEn": "Rain and Weather", "nameUr": "بارش اور موسم کی دعائیں", "icon": "thunderstorm" },
+    { "id": "sickness_pain", "nameEn": "Sickness and Pain", "nameUr": "بیماری اور درد کی دعائیں", "icon": "healing" },
+    { "id": "anxiety_sadness", "nameEn": "Anxiety, Sadness & Difficulty", "nameUr": "پریشانی اور غم کی دعائیں", "icon": "self_improvement" },
+    { "id": "protection", "nameEn": "Protection", "nameUr": "حفاظت کی دعائیں", "icon": "shield" },
+    { "id": "forgiveness", "nameEn": "Forgiveness (Istighfar)", "nameUr": "استغفار اور معافی", "icon": "favorite" },
+    { "id": "parents_family", "nameEn": "Parents and Family", "nameUr": "والدین اور اہل خانہ", "icon": "family_restroom" },
+    { "id": "knowledge_study", "nameEn": "Knowledge and Study", "nameUr": "علم اور مطالعہ", "icon": "menu_book" },
+    { "id": "rizq_debt", "nameEn": "Rizq and Debt", "nameUr": "رزق اور قرض سے نجات", "icon": "payments" },
+    { "id": "market", "nameEn": "Entering a Market", "nameUr": "بازار میں داخل ہونے کی دعا", "icon": "storefront" },
+    { "id": "visiting_sick", "nameEn": "Visiting the Sick", "nameUr": "عیادت کی دعا", "icon": "volunteer_activism" },
+    { "id": "death_funeral", "nameEn": "Death and Funeral", "nameUr": "وفات اور جنازہ کی دعائیں", "icon": "spa" },
+    { "id": "ramadan_fasting", "nameEn": "Ramadan and Fasting", "nameUr": "رمضان اور روزہ کی دعائیں", "icon": "dark_mode" }
+  ]
+}
