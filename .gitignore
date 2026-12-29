@@ -12,3 +12,6 @@ captures/
 *.aab
 *.jks
 *.keystore
+*.p12
+*.pepk
+keystore.properties
