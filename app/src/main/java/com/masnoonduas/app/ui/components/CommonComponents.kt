@@ -71,7 +71,7 @@ fun UrduText(
     text: String,
     modifier: Modifier = Modifier,
     fontSize: TextUnit = 15.sp,
-    lineHeight: TextUnit = (fontSize.value * 2.3f).sp,
+    lineHeight: TextUnit = (fontSize.value * 2.5f).sp,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Ellipsis,
     color: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.onSurface,
@@ -80,7 +80,10 @@ fun UrduText(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Text(
             text = text,
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(horizontal = 2.dp, vertical = 2.dp),
+            softWrap = true,
             style = TextStyle(
                 fontFamily = NotoNastaliqUrduFontFamily,
                 fontSize = fontSize,
@@ -156,8 +159,8 @@ fun CategoryGridCard(
             UrduText(
                 text = category.nameUr,
                 fontSize = 13.sp,
-                lineHeight = 30.sp,
-                maxLines = 1,
+                lineHeight = 33.sp,
+                maxLines = 2,
                 color = MasnoonTheme.colors.textSecondary
             )
         }
@@ -216,8 +219,8 @@ fun CategoryListRow(
                 UrduText(
                     text = category.nameUr,
                     fontSize = 13.sp,
-                    lineHeight = 30.sp,
-                    maxLines = 1,
+                    lineHeight = 33.sp,
+                    maxLines = 2,
                     color = MasnoonTheme.colors.textSecondary
                 )
             }

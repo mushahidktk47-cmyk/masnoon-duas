@@ -66,15 +66,30 @@ class PreferencesRepository(private val context: Context) {
     }
 
     suspend fun addRecentlyRead(duaId: String) {
+        if (duaId.isBlank()) return
         context.dataStore.edit { prefs ->
             val current = prefs[Keys.RECENT_IDS]
                 ?.split(",")
                 ?.filter { it.isNotBlank() }
-                ?.toMutableList()
-                ?: mutableListOf()
-            current.remove(duaId)
-            current.add(0, duaId)
-            prefs[Keys.RECENT_IDS] = current.take(10).joinToString(",")
+                ?: emptyList()
+            val updated = mergeRecentIds(current, duaId)
+            prefs[Keys.RECENT_IDS] = updated.joinToString(",")
+        }
+    }
+
+    companion object {
+        fun mergeRecentIds(existing: List<String>, newId: String, maxSize: Int = 10): List<String> {
+            val trimmed = newId.trim()
+            if (trimmed.isEmpty()) return existing.take(maxSize)
+            return buildList {
+                add(trimmed)
+                existing.forEach { id ->
+                    val clean = id.trim()
+                    if (clean.isNotEmpty() && clean != trimmed) {
+                        add(clean)
+                    }
+                }
+            }.take(maxSize)
         }
     }
 

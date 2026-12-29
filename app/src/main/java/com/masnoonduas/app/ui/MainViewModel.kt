@@ -25,7 +25,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     val userPreferences: StateFlow<UserPreferences> = prefsRepository.preferences.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
+        started = SharingStarted.Eagerly,
         initialValue = UserPreferences()
     )
 
@@ -74,5 +74,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setDailyReminderEnabled(enabled: Boolean) {
         viewModelScope.launch { prefsRepository.setDailyReminderEnabled(enabled) }
+    }
+
+    fun setReminderTime(hour: Int, minute: Int) {
+        viewModelScope.launch { prefsRepository.setReminderTime(hour, minute) }
     }
 }
