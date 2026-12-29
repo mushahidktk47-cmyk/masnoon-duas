@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -161,26 +162,18 @@ fun DuaDetailScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text(
-                            text = dua.categoryNameEn,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onBackground,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        UrduText(
-                            text = dua.categoryNameUr,
-                            fontSize = 12.sp,
-                            lineHeight = (12f * 2.3f).sp,
-                            maxLines = 1,
-                            color = MasnoonTheme.colors.textSecondary
-                        )
-                    }
-                },
-                navigationIcon = {
+            Surface(
+                color = MaterialTheme.colorScheme.background,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 4.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
@@ -188,8 +181,33 @@ fun DuaDetailScreen(
                             tint = MaterialTheme.colorScheme.onBackground
                         )
                     }
-                },
-                actions = {
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = dua.categoryNameEn,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        UrduText(
+                            text = dua.categoryNameUr,
+                            fontSize = 12.sp,
+                            lineHeight = 26.sp,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            color = MasnoonTheme.colors.textSecondary
+                        )
+                    }
+
                     IconButton(onClick = { onToggleFavourite(dua.id) }) {
                         Icon(
                             imageVector = if (isFavourite) AppIcons.BookmarkFilled else AppIcons.BookmarkOutline,
@@ -197,11 +215,8 @@ fun DuaDetailScreen(
                             tint = if (isFavourite) MasnoonTheme.colors.gold else MaterialTheme.colorScheme.onBackground
                         )
                     }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                )
-            )
+                }
+            }
         }
     ) { padding ->
         LazyColumn(

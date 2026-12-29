@@ -40,6 +40,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -69,11 +73,13 @@ fun SettingsScreen(
     onAboutClick: () -> Unit
 ) {
     val context = LocalContext.current
+    var permissionDeniedMessage by remember { mutableStateOf<String?>(null) }
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
         if (granted) {
+            permissionDeniedMessage = null
             onDailyReminderEnabledChange(true)
             DailyReminderScheduler.schedule(
                 context,
@@ -87,9 +93,10 @@ fun SettingsScreen(
             ).show()
         } else {
             onDailyReminderEnabledChange(false)
+            permissionDeniedMessage = "Notifications are blocked. To enable the daily reminder, allow notifications for Masnoon Duas in your phone's App Settings."
             Toast.makeText(
                 context,
-                "Notification permission is required to enable daily reminders.",
+                "Notification permission denied. Daily reminder stays off.",
                 Toast.LENGTH_SHORT
             ).show()
         }
@@ -278,6 +285,7 @@ fun SettingsScreen(
                                 ) {
                                     notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
                                 } else {
+                                    permissionDeniedMessage = null
                                     onDailyReminderEnabledChange(true)
                                     DailyReminderScheduler.schedule(
                                         context,
@@ -286,11 +294,33 @@ fun SettingsScreen(
                                     )
                                 }
                             } else {
+                                permissionDeniedMessage = null
                                 onDailyReminderEnabledChange(false)
                                 DailyReminderScheduler.cancel(context)
                             }
                         }
                     )
+
+                    val permissionRevoked = preferences.dailyReminderEnabled &&
+                        !DailyReminderScheduler.hasNotificationPermission(context)
+                    val warningText = permissionDeniedMessage ?: if (permissionRevoked) {
+                        "Notification permission was turned off in system settings. Re-enable notifications for Masnoon Duas to receive daily reminders."
+                    } else null
+
+                    if (warningText != null) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MasnoonTheme.colors.goldTint,
+                            border = BorderStroke(1.dp, MasnoonTheme.colors.gold.copy(alpha = 0.45f))
+                        ) {
+                            Text(
+                                text = warningText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)
+                            )
+                        }
+                    }
 
                     if (preferences.dailyReminderEnabled) {
                         HorizontalDivider(

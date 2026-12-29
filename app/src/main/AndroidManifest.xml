@@ -4,6 +4,7 @@
     <!-- Intentionally NO INTERNET permission: app is 100% offline. -->
     <!-- Daily reminder is OFF by default; POST_NOTIFICATIONS is only requested when enabled in Settings. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="true"
@@ -27,6 +28,15 @@
         <receiver
             android:name=".reminder.DailyReminderReceiver"
             android:exported="false" />
+
+        <receiver
+            android:name=".reminder.DailyReminderBootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
     </application>
 

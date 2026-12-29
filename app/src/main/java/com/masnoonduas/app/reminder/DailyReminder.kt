@@ -16,6 +16,11 @@ import androidx.core.content.ContextCompat
 import com.masnoonduas.app.MainActivity
 import com.masnoonduas.app.R
 import com.masnoonduas.app.data.DuaRepository
+import com.masnoonduas.app.data.PreferencesRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import java.util.Calendar
 
 object DailyReminderScheduler {
@@ -131,6 +136,28 @@ class DailyReminderReceiver : BroadcastReceiver() {
         runCatching {
             NotificationManagerCompat.from(context)
                 .notify(DailyReminderScheduler.NOTIFICATION_ID, notification)
+        }
+    }
+}
+
+class DailyReminderBootReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent?) {
+        if (intent?.action != Intent.ACTION_BOOT_COMPLETED) return
+
+        val pendingResult = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val prefs = PreferencesRepository(context).preferences.first()
+                if (prefs.dailyReminderEnabled && DailyReminderScheduler.hasNotificationPermission(context)) {
+                    DailyReminderScheduler.schedule(
+                        context,
+                        prefs.reminderHour,
+                        prefs.reminderMinute
+                    )
+                }
+            } finally {
+                pendingResult.finish()
+            }
         }
     }
 }
